@@ -210,6 +210,28 @@
     </xml>
     <![endif]-->
 </head>
+ <script>
+  // Set your deadline (example: March 20, 2026 at 11:59 PM)
+  const countdownDate = new Date("March 20, 2026 23:59:59").getTime();
+
+  const timer = setInterval(function () {
+    const now = new Date().getTime();
+    const distance = countdownDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+      days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+    if (distance < 0) {
+      clearInterval(timer);
+      document.getElementById("countdown").innerHTML = "Brackets are locked 🔒";
+    }
+  }, 1000);
+</script>
 
 <body class="body pc-font-alt" style="width: 100% !important; min-height: 100% !important; margin: 0 !important; padding: 0 !important; mso-line-height-rule: exactly; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; font-variant-ligatures: normal; text-rendering: optimizeLegibility; -moz-osx-font-smoothing: grayscale; background-color: #af272f; font-feature-settings: 'calt';" bgcolor="#af272f">
  <table class="pc-project-body" style="table-layout: fixed; width: 100%; min-width: 600px; background-color: #af272f;" bgcolor="#af272f" border="0" cellspacing="0" cellpadding="0" role="presentation">
